@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MC MODS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d0a;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px 7%;background:#101912;
+ border-bottom:1px solid #26382c;
+ display:flex;justify-content:space-between;align-items:center
+}
+.logo{font-size:25px;font-weight:bold;color:#55e58a}
+.logo span{color:white}
+header a{color:#55e58a;text-decoration:none}
+.hero{text-align:center;padding:55px 15px}
+.hero h1{font-size:36px}
+.hero h1 span{color:#55e58a}
+.hero p{color:#9ba99f;line-height:1.8}
+.container{max-width:1050px;margin:auto;padding:20px}
+.panel{
+ background:#111a14;border:1px solid #2a4030;
+ padding:23px;border-radius:14px;margin-bottom:30px
+}
+input,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ border:1px solid #304536;border-radius:8px;
+ background:#080d0a;color:white;font-size:15px
+}
+textarea{min-height:90px;resize:vertical}
+button{
+ background:#55e58a;color:#07120a;
+ border:0;border-radius:8px;padding:13px 22px;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5;cursor:wait}
+.drop{
+ border:2px dashed #3d754d;padding:25px;
+ border-radius:12px;text-align:center;margin:15px 0
+}
+#status{color:#55e58a;margin-top:15px;overflow-wrap:anywhere}
+.search{margin-bottom:20px}
+.mods{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:18px
+}
+.card{
+ background:#111a14;border:1px solid #263a2c;
+ padding:18px;border-radius:12px;overflow-wrap:anywhere
+}
+.card h3{color:#55e58a}
+.card p{color:#a4b0a7;font-size:13px}
+.card a{
+ display:block;text-align:center;
+ background:#1b3a26;color:#55e58a;
+ padding:12px;border-radius:8px;
+ text-decoration:none;margin-top:15px
+}
+footer{text-align:center;color:#718077;padding:30px}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">MC <span>MODS</span></div>
+ <a href="#upload">رفع مود</a>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO <span>MC MODS</span></h1>
+ <p>اكتشف وحمّل وشارك أفضل مودات Minecraft.</p>
+</section>
+
+<main class="container">
+
+<section class="panel" id="upload">
+ <h2>رفع مود جديد</h2>
+
+ <input id="name" type="text" placeholder="اسم المود">
+ <textarea id="description" placeholder="وصف المود"></textarea>
+
+ <div class="drop">
+  <p>اختر ملف المود من جهازك</p>
+  <input id="file" type="file">
+ </div>
+
+ <input id="uploadKey" type="password"
+ placeholder="أدخل كود الرفع">
+
+ <button id="uploadBtn" onclick="uploadMod()">
+  رفع المود
+ </button>
+
+ <div id="status"></div>
+</section>
+
+<section>
+ <h2>المودات المتاحة</h2>
+ <input class="search" id="search"
+ placeholder="ابحث عن مود..." oninput="filterMods()">
+ <div class="mods" id="mods">
+  <p>جار تحميل المودات...</p>
+ </div>
+</section>
+
+</main>
+
+<footer>MC MODS © 2026</footer>
+
+<script>
+const API_URL="https://YOUR-WORKER.workers.dev";
+let allMods=[];
+
+async function loadMods(){
+ const box=document.getElementById("mods");
+ try{
+  const res=await fetch(API_URL+"/mods");
+  if(!res.ok) throw new Error("تعذر الاتصال");
+  allMods=await res.json();
+  renderMods(allMods);
+ }catch(e){
+  box.textContent="تعذر تحميل المودات.";
+ }
+}
+
+function renderMods(mods){
+ const box=document.getElementById("mods");
+ box.replaceChildren();
+
+ if(!mods.length){
+  box.textContent="لا توجد مودات حتى الآن.";
+  return;
+ }
+
+ mods.forEach(mod=>{
+  const card=document.createElement("article");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=mod.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=mod.description || mod.extension;
+
+  const size=document.createElement("p");
+  size.textContent=(mod.size/1024).toFixed(1)+" KB";
+
+  const link=document.createElement("a");
+  link.href=mod.download;
+  link.textContent="تحميل المود";
+  link.target="_blank";
+  link.rel="noopener";
+
+  card.append(title,desc,size,link);
+  box.appendChild(card);
+ });
+}
+
+function filterMods(){
+ const q=document.getElementById("search").value.toLowerCase();
+ renderMods(allMods.filter(m=>
+  m.name.toLowerCase().includes(q)
+ ));
+}
+
+async function uploadMod(){
+ const name=document.getElementById("name").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const file=document.getElementById("file").files[0];
+ const key=document.getElementById("uploadKey").value;
+ const status=document.getElementById("status");
+ const btn=document.getElementById("uploadBtn");
+
+ if(!name || !file || !key){
+  status.textContent="أدخل الاسم والملف وكود الرفع.";
+  return;
+ }
+
+ if(file.size>25*1024*1024){
+  status.textContent="الحد الأقصى لحجم الملف هو 25MB.";
+  return;
+ }
+
+ const data=new FormData();
+ data.append("name",name);
+ data.append("description",description);
+ data.append("file",file);
+
+ btn.disabled=true;
+ status.textContent="جار رفع المود...";
+
+ try{
+  const res=await fetch(API_URL+"/upload",{
+   method:"POST",
+   headers:{"X-Upload-Key":key},
+   body:data
+  });
+
+  const result=await res.json();
+  if(!res.ok) throw new Error(result.error || "فشل الرفع");
+
+  status.textContent="تم رفع المود بنجاح!";
+  document.getElementById("name").value="";
+  document.getElementById("description").value="";
+  document.getElementById("file").value="";
+  document.getElementById("uploadKey").value="";
+  await loadMods();
+
+ }catch(e){
+  status.textContent="خطأ: "+e.message;
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+loadMods();
+</script>
+</body>
+</html>
