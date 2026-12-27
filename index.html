@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MC MODS</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">MC <span>MODS</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>WELCOME TO <span class="green">MC MODS</span></h1>
+      <p>اكتشف أفضل مودات Minecraft</p>
+    </section>
+
+    <section class="container">
+      <h2>مكتبة المودات</h2>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="ابحث عن مود..."
+        oninput="searchMods()"
+      >
+
+      <div class="mods" id="mods">
+        جار تحميل المودات...
+      </div>
+    </section>
+  </main>
+
+  <footer>MC MODS © 2026</footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
