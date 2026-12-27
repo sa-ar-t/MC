@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MC MODS | Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="logo">MC <span>MODS</span></div>
+ <a href="index.html">الموقع الرئيسي</a>
+</header>
+
+<main class="container">
+ <section class="panel" id="login">
+  <h2>لوحة الإدارة</h2>
+  <p>أدخل كود الدخول للمتابعة.</p>
+  <input id="password" type="password"
+   placeholder="كود الدخول">
+  <button onclick="login()">دخول</button>
+  <p id="message"></p>
+ </section>
+
+ <section class="panel hidden" id="dashboard">
+  <h2>إدارة المودات</h2>
+  <p>مرحبًا بك في لوحة الإدارة.</p>
+
+  <h3>رفع مود جديد</h3>
+  <p>اضغط الزر لفتح مجلد المودات في GitHub.</p>
+  <a class="button" id="uploadLink" target="_blank">
+   رفع ملف جديد على GitHub
+  </a>
+
+  <h3>حذف مود</h3>
+  <p>افتح مجلد المودات في GitHub واختر الملف الذي تريد حذفه.</p>
+  <a class="button secondary" id="manageLink" target="_blank">
+   إدارة ملفات المودات
+  </a>
+
+  <p class="small">
+   بعد كل إضافة أو حذف، حدّث ملف mods.json.
+  </p>
+ </section>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
