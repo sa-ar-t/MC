@@ -1,0 +1,15 @@
+
+[
+  {
+    "name": "Example Mod",
+    "description": "Minecraft Bedrock Addon",
+    "version": "1.0",
+    "file": "example.mcpack"
+  },
+  {
+    "name": "Example Addon",
+    "description": "Minecraft Addon",
+    "version": "1.0",
+    "file": "example.mcaddon"
+  }
+]
