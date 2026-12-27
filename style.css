@@ -1,0 +1,65 @@
+
+/* Mobile improvements */
+body {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.hero h1 {
+  font-size: 34px;
+}
+
+.hero p {
+  font-size: 20px;
+}
+
+.container h2 {
+  font-size: 27px;
+}
+
+input {
+  font-size: 18px;
+  min-height: 52px;
+}
+
+.mods {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.card {
+  padding: 22px;
+  overflow: hidden;
+}
+
+.card h3 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.card p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.card a {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
